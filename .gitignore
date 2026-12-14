@@ -1,0 +1,29 @@
+# Internal project docs (local-only, never push to GitHub)
+AGENTS.md
+DESIGN.md
+PROJECT_STATE.md
+
+# Xcode & XcodeGen (project.yml is the single source of truth)
+*.xcodeproj
+*.xcworkspace
+DerivedData/
+.build/
+xcuserdata/
+*.xccheckout
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Signing & certificates
+*.p12
+*.cer
+*.mobileprovision
+*.key
+*.csr
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+.vscode/

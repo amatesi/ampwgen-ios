@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    
+    <linearGradient id="lockBodyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8fff0" />
+      <stop offset="18%" stop-color="#e8fff0" />
+      <stop offset="18%" stop-color="#3ce89e" />
+      <stop offset="44%" stop-color="#3ce89e" />
+      <stop offset="44%" stop-color="#19b8a8" />
+      <stop offset="72%" stop-color="#19b8a8" />
+      <stop offset="72%" stop-color="#0d8f94" />
+      <stop offset="100%" stop-color="#0d8f94" />
+    </linearGradient>
+
+    
+    <linearGradient id="ringGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3c5e66" />
+      <stop offset="55%" stop-color="#264047" />
+      <stop offset="100%" stop-color="#14262b" />
+    </linearGradient>
+  </defs>
+
+  
+  <circle cx="64" cy="64" r="61" fill="#061217" />
+
+  
+  <circle cx="64" cy="64" r="55" fill="url(#ringGrad)" />
+
+  
+  <circle cx="64" cy="66" r="42" fill="#07151b" />
+
+  
+  <path d="M 43 60 V 45 A 21 21 0 0 1 85 45 V 60" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="butt" />
+
+  
+  <rect x="30" y="59" width="68" height="45" rx="7" ry="7" fill="url(#lockBodyGrad)" />
+
+  
+  <rect x="40" y="72" width="8" height="18" rx="2" fill="#07151b" />
+  <rect x="60" y="72" width="8" height="18" rx="2" fill="#07151b" />
+  <rect x="80" y="72" width="8" height="18" rx="2" fill="#07151b" />
+</svg>
