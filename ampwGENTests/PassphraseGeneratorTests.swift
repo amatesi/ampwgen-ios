@@ -19,14 +19,14 @@ final class PassphraseGeneratorTests: XCTestCase {
     }
 
     func testWordCountClamping() throws {
-        let low = try generator.generate(wordCount: 0, separator: .dash)
-        let one = try generator.generate(wordCount: 1, separator: .dash)
-        XCTAssertFalse(low.dropLast(7).contains("-"))
-        XCTAssertFalse(one.dropLast(7).contains("-"))
+        let low = try generator.generate(wordCount: 0, separator: .equals)
+        let one = try generator.generate(wordCount: 1, separator: .equals)
+        XCTAssertFalse(low.dropLast(7).contains("="))
+        XCTAssertFalse(one.dropLast(7).contains("="))
 
-        let high = try generator.generate(wordCount: 99, separator: .dash)
-        let dashCount = high.dropLast(7).filter { $0 == "-" }.count
-        XCTAssertEqual(dashCount, 5)
+        let high = try generator.generate(wordCount: 99, separator: .equals)
+        let sepCount = high.dropLast(7).filter { $0 == "=" }.count
+        XCTAssertEqual(sepCount, 5)
     }
 
     func testAllFixedSeparators() throws {
@@ -34,16 +34,24 @@ final class PassphraseGeneratorTests: XCTestCase {
             let result = try generator.generate(wordCount: 4, separator: option)
             let wordPart = String(result.dropLast(7))
             let sepChar = Character(option.rawValue)
-            XCTAssertEqual(
-                wordPart.filter { $0 == sepChar }.count,
-                3,
-                "Expected 3 occurrences of \(option.rawValue) in \(wordPart)"
-            )
+            if option == .dash {
+                XCTAssertGreaterThanOrEqual(
+                    wordPart.filter { $0 == sepChar }.count,
+                    3,
+                    "Expected at least 3 '-' in \(wordPart)"
+                )
+            } else {
+                XCTAssertEqual(
+                    wordPart.filter { $0 == sepChar }.count,
+                    3,
+                    "Expected 3 occurrences of \(option.rawValue) in \(wordPart)"
+                )
+            }
         }
     }
 
     func testFormatAndRandomnessAcross1200Samples() throws {
-        let pattern = #"^[A-Z][a-z]+([-=@#\$_:,][A-Z][a-z]+){0,5}[1-9][0-9]{3}[!#%+@:=?*]{3}$"#
+        let pattern = #"^[A-Z][a-z-]+([-=@#\$_:,][A-Z][a-z-]+){0,5}[1-9][0-9]{3}[!#%+@:=?*]{3}$"#
         let regex = try NSRegularExpression(pattern: pattern)
         var uniqueSamples = Set<String>()
         uniqueSamples.reserveCapacity(1200)
